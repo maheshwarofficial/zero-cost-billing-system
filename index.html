@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Cost Automated Billing System | Hotels & Schools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- SheetJS for 100% Free Client-Side Excel (.xlsx / .csv) Automation -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1d4ed8;
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --amber: #d97706;
+      --red: #dc2626;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(155deg, #f0f9ff 0%, #ffffff 48%, #ecfdf5 100%);
+      color: var(--navy);
+      padding: 24px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ==================== HIGH-LEVEL SVG VECTOR BACKGROUND ==================== */
+    .bg-vectors {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-vectors svg.bg-layer {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .float-svg {
+      position: absolute;
+      opacity: 0.14;
+      animation: gentleFloat 8s ease-in-out infinite;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.06));
+    }
+    .float-svg.s1 { top: 4%; left: 3%; width: 155px; animation-delay: 0s; }
+    .float-svg.s2 { top: 7%; right: 3.5%; width: 155px; animation-delay: 2s; }
+    .float-svg.s3 { bottom: 5%; left: 4%; width: 150px; animation-delay: 3.5s; }
+    .float-svg.s4 { bottom: 6%; right: 4%; width: 150px; animation-delay: 5s; }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    /* ==================== MAIN WRAPPER ==================== */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Branded Header */
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+      width: 100%;
+    }
+    .org-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);
+    }
+    .header h1 {
+      font-size: clamp(24px, 5.5vw, 34px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+    .header p {
+      font-size: 13px;
+      color: #475569;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+      margin-bottom: 16px;
+    }
+
+    /* Collapsible Organization & Excel Setup Bar */
+    .setup-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .setup-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .setup-body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      gap: 12px;
+      flex-direction: column;
+    }
+    .setup-body.open { display: flex; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    .excel-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .excel-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .excel-btn.upload {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .excel-btn.sample {
+      background: #fff;
+      color: #065f46;
+      border: 1px solid #86efac;
+    }
+    .db-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #065f46;
+      width: 100%;
+    }
+
+    /* Search Card */
+    .search-card label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .input-row input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+    }
+    .check-btn {
+      padding: 13px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+      transition: 0.2s;
+    }
+    .check-btn:hover { transform: translateY(-1px); }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 11px;
+      align-items: center;
+    }
+    .quick-chips span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+    .chip.blank-chip { border-color: #fecaca; color: #b91c1c; background: #fef2f2; }
+
+    /* ==================== ATM RECEIPT DISPENSER ==================== */
+    .atm-unit {
+      width: 100%;
+      max-width: 440px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .atm-unit.active { display: flex; }
+
+    .atm-bezel {
+      width: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 60%, #cbd5e1 100%);
+      border: 2px solid #94a3b8;
+      border-radius: 18px 18px 12px 12px;
+      padding: 13px 18px 15px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 6;
+    }
+    .atm-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+    }
+    .atm-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #334155;
+      letter-spacing: 0.8px;
+    }
+    .led-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #4ade80;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .led-pill.warn { color: #fca5a5; }
+    .led-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: ledBlink 0.35s infinite alternate;
+    }
+    .led-pill.warn .led-dot {
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+    }
+    .led-dot.ready { animation: none; }
+
+    @keyframes ledBlink {
+      from { opacity: 0.25; }
+      to { opacity: 1; }
+    }
+
+    .atm-slot-housing {
+      background: linear-gradient(180deg, #334155, #0f172a);
+      padding: 5px 8px;
+      border-radius: 10px;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.65);
+    }
+    .atm-slot {
+      width: 100%;
+      height: 8px;
+      background: #020617;
+      border-radius: 999px;
+    }
+
+    .receipt-viewport {
+      width: 91%;
+      overflow: hidden;
+      margin-top: -8px;
+      padding: 0 6px 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .receipt-paper {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.16);
+      border-left: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      transform: translateY(-102%);
+      position: relative;
+      padding-bottom: 16px;
+    }
+    .receipt-paper::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18), transparent);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .receipt-paper::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -10px;
+      height: 10px;
+      background:
+        linear-gradient(-45deg, transparent 7px, #ffffff 0) 0 0 / 14px 10px repeat-x,
+        linear-gradient(45deg, transparent 7px, #ffffff 0) 0 0 / 14px 10px repeat-x;
+      filter: drop-shadow(0 4px 3px rgba(15, 23, 42, 0.08));
+    }
+
+    .receipt-paper.dispensing {
+      animation: atmPrintFeed 2.2s linear forwards;
+    }
+    @keyframes atmPrintFeed {
+      0%   { transform: translateY(-102%); }
+      14%  { transform: translateY(-84%); }
+      20%  { transform: translateY(-84%); }
+      38%  { transform: translateY(-60%); }
+      44%  { transform: translateY(-60%); }
+      64%  { transform: translateY(-32%); }
+      70%  { transform: translateY(-32%); }
+      94%  { transform: translateY(1.2%); }
+      100% { transform: translateY(0%); }
+    }
+
+    .r-header {
+      padding: 22px 18px 15px;
+      text-align: center;
+      border-bottom: 2px dashed #cbd5e1;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+    .r-org {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+    .r-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 2px 0 10px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .status-badge.paid { background: #dcfce7; color: #15803d; border: 1.5px solid #86efac; }
+    .status-badge.pending { background: #fef3c7; color: #b45309; border: 1.5px solid #fcd34d; }
+    .status-badge.not-found { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+
+    .r-body { padding: 15px 18px; }
+    .receipt-rows {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 13px;
+    }
+    .r-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      border-bottom: 1px dashed #e2e8f0;
+      gap: 10px;
+    }
+    .r-row:last-child { border-bottom: none; }
+    .r-row:nth-child(even) { background: #f8fafc; }
+    .r-key {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .r-val {
+      color: var(--navy);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+    .r-val.mono { font-family: 'JetBrains Mono', monospace; color: var(--blue); }
+    .r-val.blank-line {
+      font-family: 'JetBrains Mono', monospace;
+      color: #94a3b8;
+      letter-spacing: 2px;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 11px;
+      margin-bottom: 13px;
+    }
+    .total-box.blank-total {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1.5px dashed #fca5a5;
+    }
+    .total-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; opacity: 0.85; }
+    .total-amt { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 800; }
+
+    .notice-box {
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 13px;
+    }
+    .notice-box.ok { background: #f0fdf4; border-left: 4px solid var(--emerald); color: #065f46; }
+    .notice-box.not-found { background: #fef2f2; border-left: 4px solid var(--red); color: #991b1b; }
+
+    .print-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .print-btn:hover { background: #f8fafc; border-color: var(--navy); }
+
+    .barcode-box {
+      border-top: 2px dashed #cbd5e1;
+      padding: 12px 18px 4px;
+      text-align: center;
+    }
+    .barcode-bars {
+      height: 28px;
+      width: 78%;
+      margin: 0 auto 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #0f172a 0px, #0f172a 2px,
+        transparent 2px, transparent 5px,
+        #0f172a 5px, #0f172a 6px,
+        transparent 6px, transparent 9px,
+        #0f172a 9px, #0f172a 12px,
+        transparent 12px, transparent 14px
+      );
+      opacity: 0.85;
+    }
+    .barcode-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #64748b;
+      letter-spacing: 0.8px;
+    }
+
+    /* Print / Save PDF Styling */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .bg-vectors, .header, .glass-card, .atm-bezel, .print-btn { display: none !important; }
+      .atm-unit { display: block !important; max-width: 100%; }
+      .receipt-viewport { width: 100%; overflow: visible; padding: 0; margin: 0; }
+      .receipt-paper { transform: none !important; box-shadow: none; border: 1px solid #cbd5e1; }
+      .receipt-paper::before, .receipt-paper::after { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .input-row { flex-direction: column; }
+      .check-btn { width: 100%; padding: 14px; }
+      .receipt-viewport { width: 96%; padding: 0 2px 20px; }
+      .float-svg { width: 92px !important; opacity: 0.1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HIGH-LEVEL SCHOOLS & HOTELS BILLING SVG BACKGROUND ==================== -->
+  <div class="bg-vectors" aria-hidden="true">
+    <!-- Data Flow Curves & Spreadsheet Grid Mesh -->
+    <svg class="bg-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="excelGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#0f172a" stroke-opacity="0.035" stroke-width="1"/>
+        </pattern>
+        <linearGradient id="flowGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#059669" stop-opacity="0.14" />
+        </linearGradient>
+        <linearGradient id="flowGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.10" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#excelGrid)" />
+      <path d="M-80,190 Q400,50 860,230 T1520,120" fill="none" stroke="url(#flowGrad1)" stroke-width="56" stroke-linecap="round"/>
+      <path d="M-80,245 Q400,105 860,285 T1520,175" fill="none" stroke="#10b981" stroke-opacity="0.2" stroke-width="3" stroke-dasharray="12 10"/>
+      <path d="M-100,760 Q500,580 960,740 T1560,650" fill="none" stroke="url(#flowGrad2)" stroke-width="68" stroke-linecap="round"/>
+      <circle cx="140" cy="140" r="220" fill="#38bdf8" fill-opacity="0.08"/>
+      <circle cx="1320" cy="770" r="260" fill="#10b981" fill-opacity="0.1"/>
+    </svg>
+
+    <!-- Vector 1: Modern Hotel Building -->
+    <svg class="float-svg s1" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="24" y="22" width="72" height="82" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3.5"/>
+      <rect x="44" y="10" width="32" height="12" rx="4" fill="#1d4ed8"/>
+      <rect x="35" y="34" width="12" height="12" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <rect x="54" y="34" width="12" height="12" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <rect x="73" y="34" width="12" height="12" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <rect x="35" y="54" width="12" height="12" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <rect x="54" y="54" width="12" height="12" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <rect x="73" y="54" width="12" height="12" rx="2" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+      <path d="M48 104 V80 H72 V104" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3.5"/>
+    </svg>
+
+    <!-- Vector 2: School Campus & Graduation Cap -->
+    <svg class="float-svg s2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="60,16 104,42 16,42" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="24" y="42" width="72" height="58" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5"/>
+      <circle cx="60" cy="31" r="5" fill="#4f46e5"/>
+      <rect x="34" y="54" width="14" height="16" rx="2" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+      <rect x="72" y="54" width="14" height="16" rx="2" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+      <path d="M51 100 V74 H69 V100" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3.5"/>
+    </svg>
+
+    <!-- Vector 3: Automated Excel Spreadsheet -->
+    <svg class="float-svg s3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="18" width="84" height="84" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="3.5"/>
+      <rect x="18" y="18" width="84" height="22" rx="10" fill="#059669"/>
+      <line x1="18" y1="60" x2="102" y2="60" stroke="#059669" stroke-width="2.5"/>
+      <line x1="18" y1="80" x2="102" y2="80" stroke="#059669" stroke-width="2.5"/>
+      <line x1="48" y1="40" x2="48" y2="102" stroke="#059669" stroke-width="2.5"/>
+      <line x1="76" y1="40" x2="76" y2="102" stroke="#059669" stroke-width="2.5"/>
+      <text x="28" y="34" fill="#ffffff" font-family="Arial" font-size="12" font-weight="800">XLSX DB</text>
+    </svg>
+
+    <!-- Vector 4: Thermal Invoice / Zero-Cost Receipt -->
+    <svg class="float-svg s4" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 16 H92 V102 L82 94 L72 102 L60 94 L48 102 L38 94 L28 102 Z" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round"/>
+      <line x1="40" y1="36" x2="80" y2="36" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="40" y1="52" x2="72" y2="52" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+      <line x1="40" y1="66" x2="64" y2="66" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="78" cy="74" r="9" fill="#059669"/>
+      <path d="M74 74 L77 77 L83 71" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- ==================== APP CONTENT ==================== -->
+  <div class="wrapper">
+    <!-- Dynamic Top Header (Shows Hotel Name / School Name / Custom Business) -->
+    <header class="header">
+      <div class="org-pill" id="headerPill">₹0 FREE AUTOMATED EXCEL BILLING</div>
+      <h1 id="displayOrgName">Grand Horizon Hotel & Academy</h1>
+      <p id="displayOrgSub">Enter a Bill Number to print an instant receipt from your Excel sheet database.</p>
+    </header>
+
+    <!-- Customize Name & Upload Excel Card -->
+    <section class="glass-card">
+      <button type="button" class="setup-toggle" onclick="toggleSetup()">
+        <span>⚙️ Customize Hotel / School Name & Excel Sheet</span>
+        <span class="setup-badge" id="recordCountBadge">4 Demo Bills</span>
+      </button>
+
+      <div id="setupBody" class="setup-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="orgNameInput">Hotel / School / Business Name</label>
+            <input type="text" id="orgNameInput" value="Grand Horizon Hotel & Academy" oninput="updateBranding()" placeholder="e.g., Taj Plaza Hotel or St. Xavier School" />
+          </div>
+          <div class="field">
+            <label for="orgTypeInput">Category</label>
+            <select id="orgTypeInput" onchange="updateBranding()">
+              <option value="🏨 HOTEL BILLING">🏨 Hotel Billing</option>
+              <option value="🎓 SCHOOL FEE BILLING">🎓 School Fee Billing</option>
+              <option value="🧾 SMART BILLING" selected>🧾 Hotel & School Billing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="orgAddrInput">Address / Contact Line (Shown on Printed Bill)</label>
+          <input type="text" id="orgAddrInput" value="Main Road, City Center • Zero-Cost Digital Receipt" oninput="updateBranding()" />
+        </div>
+
+        <div class="excel-bar">
+          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelUpload(event)" />
+          <button type="button" class="excel-btn upload" onclick="document.getElementById('excelFileInput').click()">
+            📊 Upload Excel (.xlsx / .csv)
+          </button>
+          <button type="button" class="excel-btn sample" onclick="downloadSampleExcel()">
+            ⬇️ Download Sample Excel
+          </button>
+          <div class="db-status" id="dbStatusText">
+            Active DB: Built-in Demo Sheet (HTL-101, HTL-102, SCH-201, SCH-202)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bill Number Lookup Card -->
+    <section class="glass-card search-card">
+      <label for="billInput">Enter Bill Number</label>
+      <div class="input-row">
+        <input type="text" id="billInput" placeholder="e.g., HTL-101 or SCH-201" autocomplete="off" />
+        <button id="printBillBtn" class="check-btn" onclick="lookupBill()">Print Bill 🖨️</button>
+      </div>
+      <div class="quick-chips">
+        <span>Try demo:</span>
+        <button type="button" class="chip" onclick="quickTest('HTL-101')">HTL-101</button>
+        <button type="button" class="chip" onclick="quickTest('SCH-201')">SCH-201</button>
+        <button type="button" class="chip blank-chip" onclick="quickTest('INV-999')">INV-999 (Not Found)</button>
+      </div>
+    </section>
+
+    <!-- ATM Thermal Receipt Dispenser -->
+    <section id="atmUnit" class="atm-unit">
+      <div class="atm-bezel">
+        <div class="atm-status-bar">
+          <span class="atm-label">⚡ THERMAL BILL DISPENSER</span>
+          <span id="ledPill" class="led-pill">
+            <span id="ledDot" class="led-dot"></span>
+            <span id="ledText">PRINTING...</span>
+          </span>
+        </div>
+        <div class="atm-slot-housing">
+          <div class="atm-slot"></div>
+        </div>
+      </div>
+
+      <div class="receipt-viewport">
+        <div id="receiptPaper" class="receipt-paper">
+          <!-- Dynamic Bill or Blank Bill renders here -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Built-in Demo Excel Database (Hotels + Schools)
+    let billDatabase = [
+      {
+        billNo: "HTL-101",
+        name: "Aarav Sharma",
+        category: "Hotel • Deluxe Room 204",
+        items: "2 Nights Stay + Breakfast Buffet",
+        date: "27-Nov-2026",
+        amount: "₹4,850",
+        status: "PAID"
+      },
+      {
+        billNo: "HTL-102",
+        name: "Priya Verma",
+        category: "Hotel • Suite 305",
+        items: "1 Night Stay + Airport Pickup",
+        date: "27-Nov-2026",
+        amount: "₹6,200",
+        status: "PENDING"
+      },
+      {
+        billNo: "SCH-201",
+        name: "Rohan Kumar",
+        category: "School • Class 10-A",
+        items: "Term 2 Tuition + Computer Lab Fee",
+        date: "27-Nov-2026",
+        amount: "₹12,500",
+        status: "PAID"
+      },
+      {
+        billNo: "SCH-202",
+        name: "Ananya Nair",
+        category: "School • Class 8-B",
+        items: "Annual Sports + Transport Fee",
+        date: "27-Nov-2026",
+        amount: "₹5,400",
+        status: "PAID"
+      }
+    ];
+
+    const billInput = document.getElementById("billInput");
+    const atmUnit = document.getElementById("atmUnit");
+    const receiptPaper = document.getElementById("receiptPaper");
+    const ledPill = document.getElementById("ledPill");
+    const ledDot = document.getElementById("ledDot");
+    const ledText = document.getElementById("ledText");
+
+    billInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") lookupBill();
+    });
+
+    function toggleSetup() {
+      document.getElementById("setupBody").classList.toggle("open");
+    }
+
+    function updateBranding() {
+      const name = document.getElementById("orgNameInput").value.trim() || "Your Hotel / School Name";
+      const type = document.getElementById("orgTypeInput").value;
+      document.getElementById("displayOrgName").textContent = name;
+      document.getElementById("headerPill").textContent = `${type} • ₹0 FREE EXCEL SYSTEM`;
+      localStorage.setItem("billing_org_name", name);
+      localStorage.setItem("billing_org_type", type);
+      localStorage.setItem("billing_org_addr", document.getElementById("orgAddrInput").value.trim());
+    }
+
+    // Restore saved branding on reload
+    (function initBranding() {
+      const savedName = localStorage.getItem("billing_org_name");
+      const savedType = localStorage.getItem("billing_org_type");
+      const savedAddr = localStorage.getItem("billing_org_addr");
+      if (savedName) document.getElementById("orgNameInput").value = savedName;
+      if (savedType) document.getElementById("orgTypeInput").value = savedType;
+      if (savedAddr) document.getElementById("orgAddrInput").value = savedAddr;
+      updateBranding();
+    })();
+
+    // Normalize flexible Excel column headers
+    function normalizeRow(row) {
+      const map = {};
+      Object.keys(row).forEach(k => {
+        map[k.toLowerCase().replace(/[^a-z0-9]/g, "")] = String(row[k] ?? "").trim();
+      });
+      return {
+        billNo: (map.billno || map.billnumber || map.invoiceno || map.id || "").toUpperCase(),
+        name: map.name || map.customername || map.studentname || map.guestname || "—",
+        category: map.category || map.room || map.class || map.department || "General",
+        items: map.items || map.description || map.particulars || map.details || "Standard Billing",
+        date: map.date || map.billdate || new Date().toLocaleDateString("en-IN"),
+        amount: map.amount || map.total || map.fee || "₹0",
+        status: (map.status || "PAID").toUpperCase()
+      };
+    }
+
+    function handleExcelUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: "array" });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+          const parsed = rows.map(normalizeRow).filter(r => r.billNo);
+
+          if (!parsed.length) {
+            alert("No valid rows found! Make sure your Excel sheet has a 'BillNo' column.");
+            return;
+          }
+
+          billDatabase = parsed;
+          document.getElementById("recordCountBadge").textContent = `${parsed.length} Excel Bills`;
+          document.getElementById("dbStatusText").textContent = `Loaded: ${file.name} (${parsed.length} records ready)`;
+        } catch (err) {
+          alert("Could not read this file. Please upload a valid .xlsx or .csv file.");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function downloadSampleExcel() {
+      const sampleRows = billDatabase.map(b => ({
+        BillNo: b.billNo,
+        Name: b.name,
+        Category: b.category,
+        Items: b.items,
+        Date: b.date,
+        Amount: b.amount,
+        Status: b.status
+      }));
+      const ws = XLSX.utils.json_to_sheet(sampleRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "BillsDatabase");
+      XLSX.writeFile(wb, "Hotel_School_Billing_Database.xlsx");
+    }
+
+    function quickTest(code) {
+      billInput.value = code;
+      lookupBill();
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function lookupBill() {
+      const query = billInput.value.trim().toUpperCase();
+      if (!query) {
+        billInput.focus();
+        return;
+      }
+
+      const match = billDatabase.find(item => item.billNo.toUpperCase() === query);
+      dispenseReceipt(query, match || null);
+    }
+
+    function dispenseReceipt(searchedBillNo, record) {
+      const orgName = escapeHTML(document.getElementById("orgNameInput").value.trim() || "Hotel / School Billing");
+      const orgAddr = escapeHTML(document.getElementById("orgAddrInput").value.trim() || "Zero-Cost Automated Receipt");
+
+      atmUnit.classList.remove("active");
+      receiptPaper.classList.remove("dispensing");
+
+      if (record) {
+        // ==================== MATCH FOUND: FULL BILL ====================
+        const isPaid = record.status === "PAID";
+        const badgeClass = isPaid ? "paid" : "pending";
+        const badgeText = isPaid ? "✅ PAID • VERIFIED BILL" : `⏳ ${escapeHTML(record.status)}`;
+
+        receiptPaper.innerHTML = `
+          <div class="r-header">
+            <div class="r-org">${orgName}</div>
+            <div class="r-sub">${orgAddr}</div>
+            <span class="status-badge ${badgeClass}">${badgeText}</span>
+          </div>
+
+          <div class="r-body">
+            <div class="receipt-rows">
+              <div class="r-row"><span class="r-key">Bill No.</span><span class="r-val mono">${escapeHTML(record.billNo)}</span></div>
+              <div class="r-row"><span class="r-key">Name</span><span class="r-val">${escapeHTML(record.name)}</span></div>
+              <div class="r-row"><span class="r-key">Category / Room</span><span class="r-val">${escapeHTML(record.category)}</span></div>
+              <div class="r-row"><span class="r-key">Particulars</span><span class="r-val">${escapeHTML(record.items)}</span></div>
+              <div class="r-row"><span class="r-key">Bill Date</span><span class="r-val">${escapeHTML(record.date)}</span></div>
+            </div>
+
+            <div class="total-box">
+              <span class="total-label">Total Payable</span>
+              <span class="total-amt">${escapeHTML(record.amount)}</span>
+            </div>
+
+            <div class="notice-box ok">
+              Matched automatically from Excel database. Thank you for choosing <b>${orgName}</b>!
+            </div>
+
+            <button class="print-btn" onclick="window.print()">🖨️ Print / Save Customer Bill (PDF)</button>
+          </div>
+
+          <div class="barcode-box">
+            <div class="barcode-bars"></div>
+            <div class="barcode-text">${escapeHTML(record.billNo)} • AUTOMATED EXCEL BILL</div>
+          </div>
+        `;
+
+        ledPill.classList.remove("warn");
+        ledDot.classList.remove("ready");
+        ledText.textContent = "PRINTING BILL...";
+      } else {
+        // ==================== NO MATCH: PRINT BLANK BILL + DATA NOT FOUND ====================
+        receiptPaper.innerHTML = `
+          <div class="r-header">
+            <div class="r-org">${orgName}</div>
+            <div class="r-sub">${orgAddr}</div>
+            <span class="status-badge not-found">❌ DATA NOT FOUND</span>
+          </div>
+
+          <div class="r-body">
+            <div class="receipt-rows">
+              <div class="r-row"><span class="r-key">Searched Bill No.</span><span class="r-val mono" style="color:#dc2626;">${escapeHTML(searchedBillNo)}</span></div>
+              <div class="r-row"><span class="r-key">Name</span><span class="r-val blank-line">_ _ _ _ _ _ _ _ _</span></div>
+              <div class="r-row"><span class="r-key">Category / Room</span><span class="r-val blank-line">_ _ _ _ _ _ _ _ _</span></div>
+              <div class="r-row"><span class="r-key">Particulars</span><span class="r-val blank-line">_ _ _ _ _ _ _ _ _</span></div>
+              <div class="r-row"><span class="r-key">Bill Date</span><span class="r-val blank-line">_ _ / _ _ / _ _ _ _</span></div>
+            </div>
+
+            <div class="total-box blank-total">
+              <span class="total-label">Total Amount</span>
+              <span class="total-amt">₹ _ _ _ _ _</span>
+            </div>
+
+            <div class="notice-box not-found">
+              <b>DATA NOT FOUND:</b> Bill No. <b>"${escapeHTML(searchedBillNo)}"</b> does not match any record in the uploaded Excel sheet. A blank bill receipt has been dispensed for manual entry.
+            </div>
+
+            <button class="print-btn" onclick="window.print()">🖨️ Print / Save Blank Bill (PDF)</button>
+          </div>
+
+          <div class="barcode-box">
+            <div class="barcode-bars" style="opacity:0.35;"></div>
+            <div class="barcode-text">BLANK BILL • DATA NOT FOUND (${escapeHTML(searchedBillNo)})</div>
+          </div>
+        `;
+
+        ledPill.classList.add("warn");
+        ledDot.classList.remove("ready");
+        ledText.textContent = "BLANK BILL...";
+      }
+
+      atmUnit.classList.add("active");
+      void receiptPaper.offsetWidth;
+      receiptPaper.classList.add("dispensing");
+
+      setTimeout(() => {
+        ledDot.classList.add("ready");
+        ledText.textContent = record ? "TAKE BILL" : "DATA NOT FOUND";
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
