@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060B19" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#062822" />
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="85%" cy="20%" r="42%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowGreen" cx="15%" cy="88%" r="38%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="excelGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  
+  <rect width="1200" height="320" rx="20" fill="url(#bg)" />
+  <rect width="1200" height="320" rx="20" fill="url(#excelGrid)" />
+  <rect width="1200" height="320" rx="20" fill="url(#glowBlue)" />
+  <rect width="1200" height="320" rx="20" fill="url(#glowGreen)" />
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accentBar)" />
+
+  
+  <rect x="60" y="48" width="54" height="54" rx="14" fill="#10B981" />
+  <path d="M77 62 H97 V88 L92 84 L87 88 L82 84 L77 88 Z" fill="#FFFFFF" />
+  <line x1="81" y1="70" x2="93" y2="70" stroke="#065F46" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="81" y1="76" x2="90" y2="76" stroke="#065F46" stroke-width="2.2" stroke-linecap="round" />
+
+  
+  <rect x="130" y="58" width="295" height="34" rx="17" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-width="1.4" />
+  <circle cx="150" cy="75" r="5" fill="#22C55E">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <text x="165" y="80" fill="#6EE7B7" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">₹0 ZERO-COST • EXCEL BILLING ENGINE</text>
+
+  
+  <text x="60" y="162" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.6">Smart Billing &amp; Receipt System</text>
+  <text x="60" y="200" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="18.5" font-weight="500">Automated Excel Database Lookup for Hotels, Schools &amp; Local Businesses</text>
+
+  
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">
+    <rect x="60" y="232" width="166" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="79" y="255" fill="#F8FAFC">Custom Top Header</text>
+
+    <rect x="238" y="232" width="174" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="256" y="255" fill="#F8FAFC">SheetJS .XLSX / CSV</text>
+
+    <rect x="424" y="232" width="176" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="442" y="255" fill="#F8FAFC">Blank Bill Fallback</text>
+
+    <rect x="612" y="232" width="166" height="36" rx="10" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <text x="632" y="255" fill="#F8FAFC">1-Click PDF Print</text>
+  </g>
+
+  
+  <rect x="850" y="48" width="290" height="224" rx="18" fill="#0B1120" fill-opacity="0.9" stroke="#334155" stroke-width="1.5" />
+  <text x="874" y="84" fill="#94A3B8" font-family="Consolas, monospace" font-size="11.5" font-weight="700">AUTOMATED BILLING LOGIC</text>
+
+  <rect x="874" y="100" width="242" height="52" rx="10" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.5" />
+  <text x="890" y="122" fill="#4ADE80" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">BILL MATCHED IN EXCEL</text>
+  <text x="890" y="140" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Prints Verified Bill + Total &amp; Barcode</text>
+
+  <rect x="874" y="164" width="242" height="52" rx="10" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-opacity="0.55" />
+  <text x="890" y="186" fill="#FCA5A5" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">DATA NOT FOUND</text>
+  <text x="890" y="204" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11">Dispenses Blank Bill for Manual Entry</text>
+
+  <text x="874" y="248" fill="#64748B" font-family="Consolas, monospace" font-size="11">100% Client-Side • Zero Server Cost</text>
+</svg>
