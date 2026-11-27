@@ -1,88 +1,50 @@
+<!-- ==================== CUSTOM PURE VECTOR SVG HERO BANNER ==================== -->
 <div align="center">
-
-# 🧾 Zero-Cost Automated Billing System
-### Instant Excel-Powered Thermal Receipt & Bill Printer for Hotels & Schools
-
-<p>
-  <a href="https://maheshwarofficial.github.io/zero-cost-billing-system/" target="_blank">
-    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-1D4ED8?style=for-the-badge&logoColor=white" />
-  </a>
-  <img src="https://img.shields.io/badge/COST-₹0_FREE-059669?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/DATABASE-EXCEL_%2F_CSV-10B981?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/HOSTING-GITHUB_PAGES-0F172A?style=for-the-badge&logo=github&logoColor=white" />
-</p>
-
-<p>
-  A <b>₹0 zero-server web application</b> built for <b>Hotels, Schools, and Small Businesses</b> to generate customer bills directly from an Excel sheet — featuring a realistic ATM thermal receipt dispenser animation and automatic blank-bill fallback.
-</p>
-
+  <img src="./assets/hero-banner.svg" width="100%" alt="Zero-Cost Automated Billing System Banner" />
 </div>
 
----
+<br/>
 
-## ✨ Key Features
+<!-- ==================== ACTION & STATUS BADGES ==================== -->
+<div align="center">
+  <a href="https://maheshwarofficial.github.io/zero-cost-billing-system/" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_LAUNCH_LIVE_APP-1D4ED8?style=for-the-badge&logoColor=white" height="32" />
+  </a>
+  <img src="https://img.shields.io/badge/COST-₹0_ZERO_SERVER-059669?style=for-the-badge" height="32" />
+  <img src="https://img.shields.io/badge/ENGINE-SHEETJS_XLSX-10B981?style=for-the-badge" height="32" />
+  <img src="https://img.shields.io/badge/DEPLOY-GITHUB_PAGES-0F172A?style=for-the-badge&logo=github&logoColor=white" height="32" />
+</div>
 
-* **🏨 Custom Top Branding (Hotel / School / Any Business):** Instantly customize the top header, category badge, and receipt address for any Hotel, School, or business — saved automatically in browser storage.
-* **📊 ₹0 Automated Excel Database (`.xlsx` / `.csv`):** Upload your own Excel or CSV billing sheet directly in the browser using **SheetJS** (100% client-side, zero backend or hosting cost). Includes a **1-click Sample Excel Download**.
-* **🖨️ Smart Bill Matching & ATM Receipt Dispenser:**
-  * **Bill Number Matched:** Automatically dispenses a verified, formatted customer bill with total payable amount, status badge, and barcode.
-  * **Bill Number Not Matched:** Dispenses a **Blank Bill** stamped **`DATA NOT FOUND`** with clean fillable lines for manual entry.
-* **📄 1-Click Print / Save PDF:** Clean `@media print` stylesheet removes UI clutter and prints only the formatted receipt.
-* **🎨 High-Level Vector SVG Interface:** Responsive glassmorphism UI with custom layered SVG vector illustrations for hotels, schools, Excel databases, and thermal invoices.
+<br/>
 
----
-
-## 📋 Supported Excel Sheet Columns
-
-Your `.xlsx` or `.csv` file works automatically with these headers (case-insensitive):
-
-| Column Header | Example Value | Description |
-| :--- | :--- | :--- |
-| `BillNo` | `HTL-101` / `SCH-201` | Unique bill or invoice number *(Required)* |
-| `Name` | `Aarav Sharma` | Guest, student, or customer name |
-| `Category` | `Hotel • Room 204` / `Class 10-A` | Room number, class, or department |
-| `Items` | `2 Nights Stay + Breakfast` | Bill particulars or fee details |
-| `Date` | `27-Nov-2026` | Billing date |
-| `Amount` | `₹4,850` | Total payable amount |
-| `Status` | `PAID` / `PENDING` | Payment status badge |
+> **💡 Overview:** A **₹0 zero-cost automated billing & thermal receipt system** built for **Hotels, Schools, and Small Businesses**. Customize your Hotel or School name right at the top, upload any `.xlsx` / `.csv` sheet as your database, and print verified customer bills — or automatically dispense a **Blank Bill (`DATA NOT FOUND`)** when a bill number does not match.
 
 ---
 
-## 🚀 Quick Start
+### ⚙️ Backend & Data Processing Pipeline
 
-1. Open the **[Live Demo](https://maheshwarofficial.github.io/zero-cost-billing-system/)** (or open `index.html` locally in any browser).
-2. Click **⚙️ Customize Hotel / School Name & Excel Sheet** to set your organization name and upload your `.xlsx` / `.csv` file (or test immediately with built-in demo codes: `HTL-101`, `SCH-201`, and `INV-999`).
-3. Enter a **Bill Number** and click **Print Bill 🖨️**.
+This application uses a **Serverless Client-Side Backend Architecture** inside the browser — eliminating database hosting costs while keeping all Excel billing data 100% private on the user's device.
 
----
+```mermaid
+flowchart TD
+    subgraph SETUP["1️⃣ Branding & Config Layer"]
+        A["🏨 Custom Hotel / School Name<br/>+ Category & Address"] -->|Auto-Save| B[("💾 Browser LocalStorage<br/>(Persistent Branding)")]
+    end
 
-## 🛠️ Tech Stack
+    subgraph INGEST["2️⃣ Automated Excel Backend Pipeline"]
+        C["📊 Upload Excel / CSV<br/>(.xlsx, .xls, .csv)"] --> D["📂 FileReader API<br/>(ArrayBuffer Stream)"]
+        D --> E["⚙️ SheetJS (XLSX) Parser<br/>(Binary → JSON Rows)"]
+        E --> F["🧹 Column Normalizer<br/>(Maps BillNo, Name, Amount, Status)"]
+        F --> G[("🗄️ In-Memory JSON Database<br/>(Instant O(n) Search Ready)")]
+    end
 
-* **Frontend:** HTML5, CSS3 (Glassmorphism, Keyframe ATM Animation, Print Stylesheet)
-* **Logic & Excel Engine:** Vanilla JavaScript + [SheetJS (xlsx)](https://sheetjs.com/)
-* **Graphics:** Custom Inline Vector SVGs
-* **Deployment:** GitHub Pages (100% Static & Client-Side)
-
----
-
-## 👨‍💻 Author
-
-**Maheshwar Kumar** — *Full-Stack Developer • AI & Prompt Engineer • UI/UX Designer*
-
-<p>
-  <a href="https://mrmaheshwar.vercel.app" target="_blank">
-    <img src="https://img.shields.io/badge/PORTFOLIO-0F172A?style=for-the-badge&logo=vercel&logoColor=white" height="26" />
-  </a>
-  <a href="https://www.linkedin.com/in/maheshwarofficial" target="_blank">
-    <img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" height="26" />
-  </a>
-  <a href="https://www.youtube.com/@mr.maheshwarofficial" target="_blank">
-    <img src="https://img.shields.io/badge/YOUTUBE-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="26" />
-  </a>
-  <a href="https://www.instagram.com/mrmaheshwarofficial" target="_blank">
-    <img src="https://img.shields.io/badge/INSTAGRAM-E4405F?style=for-the-badge&logo=instagram&logoColor=white" height="26" />
-  </a>
-  <a href="https://wa.me/918709828459" target="_blank">
-    <img src="https://img.shields.io/badge/WHATSAPP-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" height="26" />
-  </a>
-</p>
+    subgraph ENGINE["3️⃣ Bill Lookup & Dispenser Engine"]
+        H["🔎 User Enters Bill Number<br/>(e.g., HTL-101 / SCH-201)"] --> I{"⚡ Exact Match<br/>in Excel DB?"}
+        G --> I
+        B --> J
+        B --> K
+        I -- "✅ YES (Match Found)" --> J["🧾 Verified Bill Template<br/>(Customer Details + Total + Paid Badge)"]
+        I -- "❌ NO (Not Found)" --> K["📄 Blank Bill Template<br/>(DATA NOT FOUND + Fillable Lines)"]
+        J --> L["🖨️ ATM Thermal Dispenser Animation<br/>+ 1-Click Print / Save PDF"]
+        K --> L
+    end
