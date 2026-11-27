@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zero-Cost Automated Billing System | Hotels & Schools</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <!-- SheetJS for 100% Free Client-Side Excel (.xlsx / .csv) Automation -->
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --navy: #0f172a;
@@ -18,6 +16,7 @@
       --red: #dc2626;
       --muted: #64748b;
       --border: #e2e8f0;
+      --whatsapp: #16a34a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
@@ -26,7 +25,7 @@
       min-height: 100vh;
       background: linear-gradient(155deg, #f0f9ff 0%, #ffffff 48%, #ecfdf5 100%);
       color: var(--navy);
-      padding: 24px 16px 64px;
+      padding: 20px 14px 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -49,14 +48,13 @@
     }
     .float-svg {
       position: absolute;
-      opacity: 0.14;
+      opacity: 0.13;
       animation: gentleFloat 8s ease-in-out infinite;
-      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.06));
     }
-    .float-svg.s1 { top: 4%; left: 3%; width: 155px; animation-delay: 0s; }
-    .float-svg.s2 { top: 7%; right: 3.5%; width: 155px; animation-delay: 2s; }
-    .float-svg.s3 { bottom: 5%; left: 4%; width: 150px; animation-delay: 3.5s; }
-    .float-svg.s4 { bottom: 6%; right: 4%; width: 150px; animation-delay: 5s; }
+    .float-svg.s1 { top: 4%; left: 3%; width: 150px; animation-delay: 0s; }
+    .float-svg.s2 { top: 7%; right: 3.5%; width: 150px; animation-delay: 2s; }
+    .float-svg.s3 { bottom: 5%; left: 4%; width: 145px; animation-delay: 3.5s; }
+    .float-svg.s4 { bottom: 6%; right: 4%; width: 145px; animation-delay: 5s; }
 
     @keyframes gentleFloat {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -68,7 +66,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -77,7 +75,7 @@
     /* Top Branded Header */
     .header {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       width: 100%;
     }
     .org-pill {
@@ -87,36 +85,73 @@
       background: linear-gradient(135deg, #ecfdf5, #d1fae5);
       border: 1px solid #6ee7b7;
       color: #065f46;
-      padding: 6px 15px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);
     }
     .header h1 {
-      font-size: clamp(24px, 5.5vw, 34px);
+      font-size: clamp(23px, 5.5vw, 33px);
       font-weight: 800;
       background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #059669 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.2;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       word-break: break-word;
     }
     .header p {
-      font-size: 13px;
+      font-size: 12.5px;
       color: #475569;
-      max-width: 440px;
-      margin: 0 auto;
     }
+
+    /* ==================== 3-TAB NAVIGATION BAR ==================== */
+    .nav-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--border);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { color: var(--navy); background: #f1f5f9; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.26);
+    }
+
+    .page-view { width: 100%; display: none; flex-direction: column; align-items: center; }
+    .page-view.active { display: flex; }
 
     /* Glass Cards */
     .glass-card {
       width: 100%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       backdrop-filter: blur(12px);
       border: 1.5px solid var(--border);
       border-radius: 18px;
@@ -125,43 +160,42 @@
       margin-bottom: 16px;
     }
 
-    /* Collapsible Organization & Excel Setup Bar */
-    .setup-toggle {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: none;
-      border: none;
-      cursor: pointer;
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
       color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .setup-badge {
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .sync-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      background: #eff6ff;
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
+      font-size: 10px;
+      font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
     }
-    .setup-body {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px dashed #cbd5e1;
-      gap: 12px;
-      flex-direction: column;
+    .sync-pill.live {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
     }
-    .setup-body.open { display: flex; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    /* Form Controls */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 11px; }
     .field label {
       display: block;
       font-size: 11px;
@@ -171,73 +205,25 @@
       color: #475569;
       margin-bottom: 5px;
     }
-    .field input, .field select {
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--navy);
       outline: none;
+      transition: 0.15s;
     }
-    .field input:focus, .field select:focus {
+    .field input:focus, .field select:focus, .field textarea:focus {
       border-color: var(--blue);
       background: #fff;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
     }
 
-    .excel-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-    .excel-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: none;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .excel-btn.upload {
-      background: var(--emerald);
-      color: #fff;
-    }
-    .excel-btn.sample {
-      background: #fff;
-      color: #065f46;
-      border: 1px solid #86efac;
-    }
-    .db-status {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: #065f46;
-      width: 100%;
-    }
-
-    /* Search Card */
-    .search-card label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #334155;
-      margin-bottom: 8px;
-    }
-    .input-row {
-      display: flex;
-      gap: 10px;
-    }
+    .input-row { display: flex; gap: 10px; }
     .input-row input {
       flex: 1;
       min-width: 0;
@@ -251,27 +237,55 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       outline: none;
-      transition: 0.2s;
     }
     .input-row input:focus {
       border-color: var(--blue);
       background: #fff;
       box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
     }
-    .check-btn {
-      padding: 13px 20px;
+
+    .btn {
+      padding: 12px 18px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue), var(--indigo));
-      color: #fff;
-      font-size: 14px;
+      border-radius: 11px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
-      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.18s;
+      text-decoration: none;
     }
-    .check-btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--indigo));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24);
+    }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+      width: 100%;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+      width: 100%;
+    }
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+    .btn-full { width: 100%; }
 
     .quick-chips {
       display: flex;
@@ -280,11 +294,7 @@
       margin-top: 11px;
       align-items: center;
     }
-    .quick-chips span {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .quick-chips span { font-size: 11px; color: var(--muted); font-weight: 600; }
     .chip {
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
@@ -295,10 +305,23 @@
       background: #f8fafc;
       color: #334155;
       cursor: pointer;
-      transition: 0.15s;
     }
     .chip:hover { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
     .chip.blank-chip { border-color: #fecaca; color: #b91c1c; background: #fef2f2; }
+
+    /* Live Calculation Strip on Entry Page */
+    .calc-preview {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .calc-preview small { display: block; font-size: 10.5px; color: #94a3b8; }
+    .calc-preview .grand { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: #4ade80; }
 
     /* ==================== ATM RECEIPT DISPENSER ==================== */
     .atm-unit {
@@ -307,7 +330,7 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .atm-unit.active { display: flex; }
 
@@ -355,16 +378,10 @@
       box-shadow: 0 0 8px #22c55e;
       animation: ledBlink 0.35s infinite alternate;
     }
-    .led-pill.warn .led-dot {
-      background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-    }
+    .led-pill.warn .led-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
     .led-dot.ready { animation: none; }
 
-    @keyframes ledBlink {
-      from { opacity: 0.25; }
-      to { opacity: 1; }
-    }
+    @keyframes ledBlink { from { opacity: 0.25; } to { opacity: 1; } }
 
     .atm-slot-housing {
       background: linear-gradient(180deg, #334155, #0f172a);
@@ -372,15 +389,10 @@
       border-radius: 10px;
       box-shadow: inset 0 3px 6px rgba(0,0,0,0.65);
     }
-    .atm-slot {
-      width: 100%;
-      height: 8px;
-      background: #020617;
-      border-radius: 999px;
-    }
+    .atm-slot { width: 100%; height: 8px; background: #020617; border-radius: 999px; }
 
     .receipt-viewport {
-      width: 91%;
+      width: 92%;
       overflow: hidden;
       margin-top: -8px;
       padding: 0 6px 24px;
@@ -417,46 +429,36 @@
         linear-gradient(45deg, transparent 7px, #ffffff 0) 0 0 / 14px 10px repeat-x;
       filter: drop-shadow(0 4px 3px rgba(15, 23, 42, 0.08));
     }
+    .receipt-paper.dispensing { animation: atmPrintFeed 2.1s linear forwards; }
 
-    .receipt-paper.dispensing {
-      animation: atmPrintFeed 2.2s linear forwards;
-    }
     @keyframes atmPrintFeed {
       0%   { transform: translateY(-102%); }
-      14%  { transform: translateY(-84%); }
-      20%  { transform: translateY(-84%); }
-      38%  { transform: translateY(-60%); }
-      44%  { transform: translateY(-60%); }
-      64%  { transform: translateY(-32%); }
-      70%  { transform: translateY(-32%); }
-      94%  { transform: translateY(1.2%); }
+      15%  { transform: translateY(-82%); }
+      22%  { transform: translateY(-82%); }
+      42%  { transform: translateY(-54%); }
+      48%  { transform: translateY(-54%); }
+      72%  { transform: translateY(-24%); }
+      78%  { transform: translateY(-24%); }
+      95%  { transform: translateY(1.2%); }
       100% { transform: translateY(0%); }
     }
 
     .r-header {
-      padding: 22px 18px 15px;
+      padding: 22px 16px 14px;
       text-align: center;
       border-bottom: 2px dashed #cbd5e1;
       background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
     }
-    .r-org {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: 0.3px;
-    }
-    .r-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin: 2px 0 10px;
-    }
+    .r-org { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .r-sub { font-size: 11px; color: var(--muted); margin: 2px 0 9px; }
+
     .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.6px;
       text-transform: uppercase;
@@ -465,42 +467,28 @@
     .status-badge.pending { background: #fef3c7; color: #b45309; border: 1.5px solid #fcd34d; }
     .status-badge.not-found { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
 
-    .r-body { padding: 15px 18px; }
+    .r-body { padding: 14px 16px; }
     .receipt-rows {
       border: 1px solid #e2e8f0;
       border-radius: 12px;
       overflow: hidden;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
     .r-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 12px;
-      font-size: 12.5px;
+      padding: 8px 11px;
+      font-size: 12px;
       border-bottom: 1px dashed #e2e8f0;
       gap: 10px;
     }
     .r-row:last-child { border-bottom: none; }
     .r-row:nth-child(even) { background: #f8fafc; }
-    .r-key {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .r-val {
-      color: var(--navy);
-      font-weight: 700;
-      text-align: right;
-      word-break: break-word;
-    }
+    .r-key { color: var(--muted); font-size: 10.5px; font-weight: 600; text-transform: uppercase; }
+    .r-val { color: var(--navy); font-weight: 700; text-align: right; word-break: break-word; }
     .r-val.mono { font-family: 'JetBrains Mono', monospace; color: var(--blue); }
-    .r-val.blank-line {
-      font-family: 'JetBrains Mono', monospace;
-      color: #94a3b8;
-      letter-spacing: 2px;
-    }
+    .r-val.blank-line { font-family: 'JetBrains Mono', monospace; color: #94a3b8; letter-spacing: 2px; }
 
     .total-box {
       display: flex;
@@ -508,51 +496,55 @@
       align-items: center;
       background: #0f172a;
       color: #fff;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 11px;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
-    .total-box.blank-total {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1.5px dashed #fca5a5;
-    }
-    .total-label { font-size: 11.5px; font-weight: 600; text-transform: uppercase; opacity: 0.85; }
+    .total-box.blank-total { background: #fef2f2; color: #991b1b; border: 1.5px dashed #fca5a5; }
+    .total-label { font-size: 11px; font-weight: 600; text-transform: uppercase; opacity: 0.85; }
     .total-amt { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 800; }
+
+    /* UPI QR Box inside Receipt */
+    .upi-box {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .upi-box img {
+      width: 124px;
+      height: 124px;
+      border-radius: 8px;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+      margin-bottom: 6px;
+    }
+    .upi-title { font-size: 11.5px; font-weight: 800; color: var(--navy); }
+    .upi-id { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
 
     .notice-box {
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
+      padding: 9px 12px;
+      font-size: 11.5px;
       line-height: 1.5;
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
     .notice-box.ok { background: #f0fdf4; border-left: 4px solid var(--emerald); color: #065f46; }
     .notice-box.not-found { background: #fef2f2; border-left: 4px solid var(--red); color: #991b1b; }
 
-    .print-btn {
-      width: 100%;
-      padding: 11px;
-      border-radius: 11px;
-      border: 1.5px solid #cbd5e1;
-      background: #fff;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .print-btn:hover { background: #f8fafc; border-color: var(--navy); }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; }
 
     .barcode-box {
       border-top: 2px dashed #cbd5e1;
-      padding: 12px 18px 4px;
+      padding: 11px 16px 4px;
       text-align: center;
     }
     .barcode-bars {
-      height: 28px;
+      height: 26px;
       width: 78%;
-      margin: 0 auto 6px;
+      margin: 0 auto 5px;
       background: repeating-linear-gradient(
         90deg,
         #0f172a 0px, #0f172a 2px,
@@ -564,37 +556,72 @@
       );
       opacity: 0.85;
     }
-    .barcode-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: #64748b;
-      letter-spacing: 0.8px;
-    }
+    .barcode-text { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748b; }
 
-    /* Print / Save PDF Styling */
+    /* Admin Stats & Table */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-box .s-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 800; color: var(--navy); }
+    .stat-box .s-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+
+    .mini-table-wrap { overflow-x: auto; max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table.mini-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    table.mini-table th, table.mini-table td { padding: 8px 9px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+    table.mini-table th { background: #f8fafc; font-size: 10px; text-transform: uppercase; color: var(--muted); position: sticky; top: 0; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 999;
+      transition: 0.25s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Print / 80mm Thermal POS & PDF Styling */
     @media print {
       body { background: #fff; padding: 0; }
-      .bg-vectors, .header, .glass-card, .atm-bezel, .print-btn { display: none !important; }
-      .atm-unit { display: block !important; max-width: 100%; }
+      .bg-vectors, .header, .nav-tabs, .glass-card, .atm-bezel, .btn-stack, .toast { display: none !important; }
+      .page-view { display: none !important; }
+      #page-print { display: block !important; }
+      .atm-unit { display: block !important; max-width: 100%; margin: 0; }
       .receipt-viewport { width: 100%; overflow: visible; padding: 0; margin: 0; }
       .receipt-paper { transform: none !important; box-shadow: none; border: 1px solid #cbd5e1; }
       .receipt-paper::before, .receipt-paper::after { display: none; }
     }
 
     @media (max-width: 520px) {
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .input-row { flex-direction: column; }
-      .check-btn { width: 100%; padding: 14px; }
-      .receipt-viewport { width: 96%; padding: 0 2px 20px; }
-      .float-svg { width: 92px !important; opacity: 0.1; }
+      .tab-btn { font-size: 11.5px; padding: 9px 4px; }
+      .float-svg { width: 88px !important; opacity: 0.09; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ==================== HIGH-LEVEL SCHOOLS & HOTELS BILLING SVG BACKGROUND ==================== -->
+  <!-- ==================== HIGH-LEVEL SCHOOLS & HOTELS SVG VECTOR BACKGROUND ==================== -->
   <div class="bg-vectors" aria-hidden="true">
-    <!-- Data Flow Curves & Spreadsheet Grid Mesh -->
     <svg class="bg-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <pattern id="excelGrid" width="44" height="44" patternUnits="userSpaceOnUse">
@@ -617,7 +644,7 @@
       <circle cx="1320" cy="770" r="260" fill="#10b981" fill-opacity="0.1"/>
     </svg>
 
-    <!-- Vector 1: Modern Hotel Building -->
+    <!-- Hotel Vector -->
     <svg class="float-svg s1" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="24" y="22" width="72" height="82" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3.5"/>
       <rect x="44" y="10" width="32" height="12" rx="4" fill="#1d4ed8"/>
@@ -630,7 +657,7 @@
       <path d="M48 104 V80 H72 V104" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3.5"/>
     </svg>
 
-    <!-- Vector 2: School Campus & Graduation Cap -->
+    <!-- School Vector -->
     <svg class="float-svg s2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <polygon points="60,16 104,42 16,42" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3.5" stroke-linejoin="round"/>
       <rect x="24" y="42" width="72" height="58" rx="4" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5"/>
@@ -640,7 +667,7 @@
       <path d="M51 100 V74 H69 V100" fill="#c7d2fe" stroke="#4f46e5" stroke-width="3.5"/>
     </svg>
 
-    <!-- Vector 3: Automated Excel Spreadsheet -->
+    <!-- Google Sheets / Excel Vector -->
     <svg class="float-svg s3" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="18" width="84" height="84" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="3.5"/>
       <rect x="18" y="18" width="84" height="22" rx="10" fill="#059669"/>
@@ -648,10 +675,10 @@
       <line x1="18" y1="80" x2="102" y2="80" stroke="#059669" stroke-width="2.5"/>
       <line x1="48" y1="40" x2="48" y2="102" stroke="#059669" stroke-width="2.5"/>
       <line x1="76" y1="40" x2="76" y2="102" stroke="#059669" stroke-width="2.5"/>
-      <text x="28" y="34" fill="#ffffff" font-family="Arial" font-size="12" font-weight="800">XLSX DB</text>
+      <text x="24" y="34" fill="#ffffff" font-family="Arial" font-size="11" font-weight="800">SHEETS DB</text>
     </svg>
 
-    <!-- Vector 4: Thermal Invoice / Zero-Cost Receipt -->
+    <!-- Receipt Vector -->
     <svg class="float-svg s4" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M28 16 H92 V102 L82 94 L72 102 L60 94 L48 102 L38 94 L28 102 Z" fill="#fef3c7" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round"/>
       <line x1="40" y1="36" x2="80" y2="36" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
@@ -662,268 +689,442 @@
     </svg>
   </div>
 
-  <!-- ==================== APP CONTENT ==================== -->
+  <!-- ==================== MAIN APP ==================== -->
   <div class="wrapper">
-    <!-- Dynamic Top Header (Shows Hotel Name / School Name / Custom Business) -->
+    <!-- Dynamic Top Branded Header -->
     <header class="header">
-      <div class="org-pill" id="headerPill">₹0 FREE AUTOMATED EXCEL BILLING</div>
+      <div class="org-pill" id="headerPill">🧾 HOTEL & SCHOOL BILLING • ₹0 FREE</div>
       <h1 id="displayOrgName">Grand Horizon Hotel & Academy</h1>
-      <p id="displayOrgSub">Enter a Bill Number to print an instant receipt from your Excel sheet database.</p>
+      <p id="displayOrgAddr">Main Road, City Center • Automated Google Sheets Billing</p>
     </header>
 
-    <!-- Customize Name & Upload Excel Card -->
-    <section class="glass-card">
-      <button type="button" class="setup-toggle" onclick="toggleSetup()">
-        <span>⚙️ Customize Hotel / School Name & Excel Sheet</span>
-        <span class="setup-badge" id="recordCountBadge">4 Demo Bills</span>
-      </button>
+    <!-- 3-Page Navigation Switcher -->
+    <nav class="nav-tabs" aria-label="Billing Pages">
+      <button type="button" class="tab-btn active" id="tabPrint" onclick="switchPage('print')">🖨️ Print Bill</button>
+      <button type="button" class="tab-btn" id="tabEntry" onclick="switchPage('entry')">📝 Bill Entry</button>
+      <button type="button" class="tab-btn" id="tabAdmin" onclick="switchPage('admin')">🛡️ Admin</button>
+    </nav>
 
-      <div id="setupBody" class="setup-body">
-        <div class="grid-2">
-          <div class="field">
-            <label for="orgNameInput">Hotel / School / Business Name</label>
-            <input type="text" id="orgNameInput" value="Grand Horizon Hotel & Academy" oninput="updateBranding()" placeholder="e.g., Taj Plaza Hotel or St. Xavier School" />
-          </div>
-          <div class="field">
-            <label for="orgTypeInput">Category</label>
-            <select id="orgTypeInput" onchange="updateBranding()">
-              <option value="🏨 HOTEL BILLING">🏨 Hotel Billing</option>
-              <option value="🎓 SCHOOL FEE BILLING">🎓 School Fee Billing</option>
-              <option value="🧾 SMART BILLING" selected>🧾 Hotel & School Billing</option>
-            </select>
-          </div>
+    <!-- =================================================================
+         PAGE 1: BILL PRINT / LOOKUP PAGE
+    ================================================================== -->
+    <section id="page-print" class="page-view active">
+      <div class="glass-card">
+        <div class="card-title">
+          <span>Search & Print Customer Bill</span>
+          <span class="sync-pill" id="printSyncBadge">LOCAL DEMO</span>
+        </div>
+        <p class="card-sub">Enter Bill Number to print verified bill from Google Sheet, or print a blank bill if not found.</p>
+
+        <div class="input-row">
+          <input type="text" id="billInput" placeholder="e.g., HTL-101 or SCH-201" autocomplete="off" />
+          <button id="printBillBtn" class="btn btn-primary" onclick="lookupBill()">Print Bill 🖨️</button>
         </div>
 
-        <div class="field">
-          <label for="orgAddrInput">Address / Contact Line (Shown on Printed Bill)</label>
-          <input type="text" id="orgAddrInput" value="Main Road, City Center • Zero-Cost Digital Receipt" oninput="updateBranding()" />
+        <div class="quick-chips">
+          <span>Quick Test:</span>
+          <button type="button" class="chip" onclick="quickTest('HTL-101')">HTL-101</button>
+          <button type="button" class="chip" onclick="quickTest('SCH-201')">SCH-201</button>
+          <button type="button" class="chip blank-chip" onclick="quickTest('INV-999')">INV-999 (Not Found)</button>
+        </div>
+      </div>
+
+      <!-- ATM Thermal Receipt Dispenser -->
+      <div id="atmUnit" class="atm-unit">
+        <div class="atm-bezel">
+          <div class="atm-status-bar">
+            <span class="atm-label">⚡ THERMAL BILL DISPENSER</span>
+            <span id="ledPill" class="led-pill">
+              <span id="ledDot" class="led-dot"></span>
+              <span id="ledText">PRINTING...</span>
+            </span>
+          </div>
+          <div class="atm-slot-housing"><div class="atm-slot"></div></div>
         </div>
 
-        <div class="excel-bar">
-          <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleExcelUpload(event)" />
-          <button type="button" class="excel-btn upload" onclick="document.getElementById('excelFileInput').click()">
-            📊 Upload Excel (.xlsx / .csv)
-          </button>
-          <button type="button" class="excel-btn sample" onclick="downloadSampleExcel()">
-            ⬇️ Download Sample Excel
-          </button>
-          <div class="db-status" id="dbStatusText">
-            Active DB: Built-in Demo Sheet (HTL-101, HTL-102, SCH-201, SCH-202)
-          </div>
+        <div class="receipt-viewport">
+          <div id="receiptPaper" class="receipt-paper"></div>
         </div>
       </div>
     </section>
 
-    <!-- Bill Number Lookup Card -->
-    <section class="glass-card search-card">
-      <label for="billInput">Enter Bill Number</label>
-      <div class="input-row">
-        <input type="text" id="billInput" placeholder="e.g., HTL-101 or SCH-201" autocomplete="off" />
-        <button id="printBillBtn" class="check-btn" onclick="lookupBill()">Print Bill 🖨️</button>
-      </div>
-      <div class="quick-chips">
-        <span>Try demo:</span>
-        <button type="button" class="chip" onclick="quickTest('HTL-101')">HTL-101</button>
-        <button type="button" class="chip" onclick="quickTest('SCH-201')">SCH-201</button>
-        <button type="button" class="chip blank-chip" onclick="quickTest('INV-999')">INV-999 (Not Found)</button>
+    <!-- =================================================================
+         PAGE 2: BILLING ENTRY PAGE (SAVES DIRECTLY TO GOOGLE SHEET)
+    ================================================================== -->
+    <section id="page-entry" class="page-view">
+      <div class="glass-card">
+        <div class="card-title">
+          <span>New Billing Entry</span>
+          <span class="sync-pill" id="entrySyncBadge">LOCAL DEMO</span>
+        </div>
+        <p class="card-sub">Save a new Hotel or School bill directly to your Google Sheet database and print immediately.</p>
+
+        <form id="billEntryForm" onsubmit="saveNewBill(event)">
+          <div class="grid-2">
+            <div class="field">
+              <label for="entryBillNo">Bill Number *</label>
+              <input type="text" id="entryBillNo" required placeholder="e.g., HTL-105" style="text-transform:uppercase;" />
+            </div>
+            <div class="field">
+              <label for="entryDate">Bill Date *</label>
+              <input type="date" id="entryDate" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="entryName">Customer / Student Name *</label>
+              <input type="text" id="entryName" required placeholder="e.g., Rahul Verma" />
+            </div>
+            <div class="field">
+              <label for="entryPhone">WhatsApp Number (Optional)</label>
+              <input type="tel" id="entryPhone" placeholder="e.g., 919876543210" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="entryCategory">Room No. / Class / Dept *</label>
+              <input type="text" id="entryCategory" required placeholder="e.g., Room 204 or Class 10-A" />
+            </div>
+            <div class="field">
+              <label for="entryStatus">Payment Status</label>
+              <select id="entryStatus">
+                <option value="PAID">✅ PAID</option>
+                <option value="PENDING">⏳ PENDING</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="entryItems">Particulars / Bill Details *</label>
+            <input type="text" id="entryItems" required placeholder="e.g., 2 Nights Stay + Breakfast / Term 2 Fee" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="entrySubtotal">Base Amount (₹) *</label>
+              <input type="number" id="entrySubtotal" min="0" step="0.01" required placeholder="1000" oninput="updateEntryTotal()" />
+            </div>
+            <div class="field">
+              <label for="entryGst">GST / Tax (%)</label>
+              <input type="number" id="entryGst" min="0" max="50" step="0.5" value="0" oninput="updateEntryTotal()" />
+            </div>
+          </div>
+
+          <div class="calc-preview">
+            <div>
+              <small>AUTO CALCULATED GRAND TOTAL</small>
+              <span id="calcBreakup" style="font-size:11.5px;color:#cbd5e1;">Base ₹0 + GST ₹0</span>
+            </div>
+            <div class="grand" id="calcGrandTotal">₹0</div>
+          </div>
+
+          <button type="submit" id="saveEntryBtn" class="btn btn-emerald btn-full">
+            💾 Save to Google Sheet & Print Bill
+          </button>
+        </form>
       </div>
     </section>
 
-    <!-- ATM Thermal Receipt Dispenser -->
-    <section id="atmUnit" class="atm-unit">
-      <div class="atm-bezel">
-        <div class="atm-status-bar">
-          <span class="atm-label">⚡ THERMAL BILL DISPENSER</span>
-          <span id="ledPill" class="led-pill">
-            <span id="ledDot" class="led-dot"></span>
-            <span id="ledText">PRINTING...</span>
-          </span>
+    <!-- =================================================================
+         PAGE 3: ADMIN PANEL (PASSWORD: BILL2026)
+    ================================================================== -->
+    <section id="page-admin" class="page-view">
+      <!-- Admin Login Gate -->
+      <div id="adminLockCard" class="glass-card" style="text-align:center;">
+        <div style="font-size:34px;margin-bottom:6px;">🔐</div>
+        <div class="card-title" style="justify-content:center;">Admin Control Panel</div>
+        <p class="card-sub">Enter Admin Password to connect Google Apps Script, update Hotel/School Name, UPI ID, or view bills.</p>
+        <div class="input-row" style="max-width:360px;margin:0 auto 10px;">
+          <input type="password" id="adminPassInput" placeholder="Enter Password" style="text-transform:none;letter-spacing:2px;" />
+          <button type="button" class="btn btn-primary" onclick="unlockAdmin()">Unlock</button>
         </div>
-        <div class="atm-slot-housing">
-          <div class="atm-slot"></div>
-        </div>
+        <small style="color:#64748b;font-size:11px;">Default Password: <b>BILL2026</b></small>
       </div>
 
-      <div class="receipt-viewport">
-        <div id="receiptPaper" class="receipt-paper">
-          <!-- Dynamic Bill or Blank Bill renders here -->
+      <!-- Admin Dashboard (Unlocked) -->
+      <div id="adminDashboard" style="display:none;width:100%;">
+        <!-- Live Stats -->
+        <div class="glass-card">
+          <div class="card-title">
+            <span>📊 Live Billing Overview</span>
+            <button type="button" class="btn btn-danger" style="padding:5px 10px;font-size:11px;" onclick="lockAdmin()">🔒 Lock</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="s-val" id="statTotalBills">0</div><div class="s-lbl">Total Bills</div></div>
+            <div class="stat-box"><div class="s-val" id="statPaidBills" style="color:var(--emerald);">0</div><div class="s-lbl">Paid</div></div>
+            <div class="stat-box"><div class="s-val" id="statRevenue" style="color:var(--blue);">₹0</div><div class="s-lbl">Revenue</div></div>
+          </div>
+          <button type="button" class="btn btn-outline" style="padding:8px;font-size:12px;" onclick="syncFromGoogleSheet(true)">
+            🔄 Refresh / Sync Bills from Google Sheet
+          </button>
+        </div>
+
+        <!-- Google Apps Script & Branding Settings -->
+        <div class="glass-card">
+          <div class="card-title"><span>⚙️ Google Sheet & Business Setup</span></div>
+          <p class="card-sub">Paste your Google Apps Script Web App URL below. Everything else works automatically!</p>
+
+          <div class="field">
+            <label for="cfgScriptUrl">Google Apps Script Web App URL</label>
+            <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/...../exec" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="cfgOrgName">Hotel / School / Business Name</label>
+              <input type="text" id="cfgOrgName" placeholder="e.g., Royal Palace Hotel" />
+            </div>
+            <div class="field">
+              <label for="cfgOrgType">Category Badge</label>
+              <select id="cfgOrgType">
+                <option value="🏨 HOTEL BILLING">🏨 Hotel Billing</option>
+                <option value="🎓 SCHOOL FEE BILLING">🎓 School Fee Billing</option>
+                <option value="🧾 HOTEL & SCHOOL BILLING">🧾 Hotel & School Billing</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cfgOrgAddr">Address / Phone Line (Shown on Bill)</label>
+            <input type="text" id="cfgOrgAddr" placeholder="Main Road, City • +91 98765 43210" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="cfgUpiId">UPI ID (For Payment QR on Bill)</label>
+              <input type="text" id="cfgUpiId" placeholder="e.g., yourhotel@upi" />
+            </div>
+            <div class="field">
+              <label for="cfgDefaultGst">Default GST (%)</label>
+              <input type="number" id="cfgDefaultGst" min="0" max="50" step="0.5" value="0" />
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-emerald btn-full" onclick="saveAdminSettings()">
+            ✅ Save Settings & Connect
+          </button>
+        </div>
+
+        <!-- Recent Bills Table -->
+        <div class="glass-card">
+          <div class="card-title"><span>🧾 Recent Bills Database</span></div>
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Bill No</th>
+                  <th>Name</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminBillsBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
   <script>
-    // Built-in Demo Excel Database (Hotels + Schools)
-    let billDatabase = [
-      {
-        billNo: "HTL-101",
-        name: "Aarav Sharma",
-        category: "Hotel • Deluxe Room 204",
-        items: "2 Nights Stay + Breakfast Buffet",
-        date: "27-Nov-2026",
-        amount: "₹4,850",
-        status: "PAID"
-      },
-      {
-        billNo: "HTL-102",
-        name: "Priya Verma",
-        category: "Hotel • Suite 305",
-        items: "1 Night Stay + Airport Pickup",
-        date: "27-Nov-2026",
-        amount: "₹6,200",
-        status: "PENDING"
-      },
-      {
-        billNo: "SCH-201",
-        name: "Rohan Kumar",
-        category: "School • Class 10-A",
-        items: "Term 2 Tuition + Computer Lab Fee",
-        date: "27-Nov-2026",
-        amount: "₹12,500",
-        status: "PAID"
-      },
-      {
-        billNo: "SCH-202",
-        name: "Ananya Nair",
-        category: "School • Class 8-B",
-        items: "Annual Sports + Transport Fee",
-        date: "27-Nov-2026",
-        amount: "₹5,400",
-        status: "PAID"
-      }
+    // =========================================================================
+    // 1-LINE DEPLOYMENT CONFIG:
+    // Paste your Google Apps Script Web App URL below (or set it in Admin Panel)
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = "";
+    const ADMIN_PASSWORD = "BILL2026";
+
+    // Default Demo Bills (Used when no Google Apps Script URL is connected yet)
+    const DEMO_BILLS = [
+      { billNo: "HTL-101", date: "2026-11-27", name: "Aarav Sharma", phone: "919876543210", category: "Hotel • Deluxe Room 204", items: "2 Nights Stay + Breakfast", subtotal: 4500, gstPct: 5, grandTotal: 4725, status: "PAID" },
+      { billNo: "SCH-201", date: "2026-11-27", name: "Rohan Kumar", phone: "919876543211", category: "School • Class 10-A", items: "Term 2 Tuition + Computer Lab", subtotal: 12500, gstPct: 0, grandTotal: 12500, status: "PENDING" }
     ];
 
-    const billInput = document.getElementById("billInput");
-    const atmUnit = document.getElementById("atmUnit");
-    const receiptPaper = document.getElementById("receiptPaper");
-    const ledPill = document.getElementById("ledPill");
-    const ledDot = document.getElementById("ledDot");
-    const ledText = document.getElementById("ledText");
+    let config = {
+      scriptUrl: localStorage.getItem("zb_script_url") || DEFAULT_SCRIPT_URL,
+      orgName: localStorage.getItem("zb_org_name") || "Grand Horizon Hotel & Academy",
+      orgType: localStorage.getItem("zb_org_type") || "🧾 HOTEL & SCHOOL BILLING",
+      orgAddr: localStorage.getItem("zb_org_addr") || "Main Road, City Center • Zero-Cost Digital Receipt",
+      upiId: localStorage.getItem("zb_upi_id") || "demo@upi",
+      defaultGst: parseFloat(localStorage.getItem("zb_default_gst") || "0")
+    };
 
-    billInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") lookupBill();
-    });
+    let billDatabase = JSON.parse(localStorage.getItem("zb_local_bills") || "null") || [...DEMO_BILLS];
+    let adminUnlocked = false;
 
-    function toggleSetup() {
-      document.getElementById("setupBody").classList.toggle("open");
-    }
+    const $ = (id) => document.getElementById(id);
 
-    function updateBranding() {
-      const name = document.getElementById("orgNameInput").value.trim() || "Your Hotel / School Name";
-      const type = document.getElementById("orgTypeInput").value;
-      document.getElementById("displayOrgName").textContent = name;
-      document.getElementById("headerPill").textContent = `${type} • ₹0 FREE EXCEL SYSTEM`;
-      localStorage.setItem("billing_org_name", name);
-      localStorage.setItem("billing_org_type", type);
-      localStorage.setItem("billing_org_addr", document.getElementById("orgAddrInput").value.trim());
-    }
-
-    // Restore saved branding on reload
-    (function initBranding() {
-      const savedName = localStorage.getItem("billing_org_name");
-      const savedType = localStorage.getItem("billing_org_type");
-      const savedAddr = localStorage.getItem("billing_org_addr");
-      if (savedName) document.getElementById("orgNameInput").value = savedName;
-      if (savedType) document.getElementById("orgTypeInput").value = savedType;
-      if (savedAddr) document.getElementById("orgAddrInput").value = savedAddr;
-      updateBranding();
-    })();
-
-    // Normalize flexible Excel column headers
-    function normalizeRow(row) {
-      const map = {};
-      Object.keys(row).forEach(k => {
-        map[k.toLowerCase().replace(/[^a-z0-9]/g, "")] = String(row[k] ?? "").trim();
-      });
-      return {
-        billNo: (map.billno || map.billnumber || map.invoiceno || map.id || "").toUpperCase(),
-        name: map.name || map.customername || map.studentname || map.guestname || "—",
-        category: map.category || map.room || map.class || map.department || "General",
-        items: map.items || map.description || map.particulars || map.details || "Standard Billing",
-        date: map.date || map.billdate || new Date().toLocaleDateString("en-IN"),
-        amount: map.amount || map.total || map.fee || "₹0",
-        status: (map.status || "PAID").toUpperCase()
-      };
-    }
-
-    function handleExcelUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: "array" });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-          const parsed = rows.map(normalizeRow).filter(r => r.billNo);
-
-          if (!parsed.length) {
-            alert("No valid rows found! Make sure your Excel sheet has a 'BillNo' column.");
-            return;
-          }
-
-          billDatabase = parsed;
-          document.getElementById("recordCountBadge").textContent = `${parsed.length} Excel Bills`;
-          document.getElementById("dbStatusText").textContent = `Loaded: ${file.name} (${parsed.length} records ready)`;
-        } catch (err) {
-          alert("Could not read this file. Please upload a valid .xlsx or .csv file.");
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function downloadSampleExcel() {
-      const sampleRows = billDatabase.map(b => ({
-        BillNo: b.billNo,
-        Name: b.name,
-        Category: b.category,
-        Items: b.items,
-        Date: b.date,
-        Amount: b.amount,
-        Status: b.status
-      }));
-      const ws = XLSX.utils.json_to_sheet(sampleRows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "BillsDatabase");
-      XLSX.writeFile(wb, "Hotel_School_Billing_Database.xlsx");
-    }
-
-    function quickTest(code) {
-      billInput.value = code;
-      lookupBill();
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     function escapeHTML(str) {
-      return String(str ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+      return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function lookupBill() {
-      const query = billInput.value.trim().toUpperCase();
-      if (!query) {
-        billInput.focus();
+    function formatINR(num) {
+      const n = Number(num) || 0;
+      return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    // ==================== INIT & BRANDING ====================
+    function applyConfigUI() {
+      $("displayOrgName").textContent = config.orgName;
+      $("displayOrgAddr").textContent = config.orgAddr;
+      $("headerPill").textContent = `${config.orgType} • ₹0 FREE`;
+
+      const isLive = Boolean(config.scriptUrl && config.scriptUrl.startsWith("http"));
+      ["printSyncBadge", "entrySyncBadge"].forEach(id => {
+        const el = $(id);
+        el.textContent = isLive ? "🟢 GOOGLE SHEET LIVE" : "🟡 LOCAL DEMO";
+        el.classList.toggle("live", isLive);
+      });
+
+      $("cfgScriptUrl").value = config.scriptUrl;
+      $("cfgOrgName").value = config.orgName;
+      $("cfgOrgType").value = config.orgType;
+      $("cfgOrgAddr").value = config.orgAddr;
+      $("cfgUpiId").value = config.upiId;
+      $("cfgDefaultGst").value = config.defaultGst;
+      $("entryGst").value = config.defaultGst;
+    }
+
+    function setDefaultEntryFields() {
+      $("entryDate").value = new Date().toISOString().slice(0, 10);
+      const nextNum = 101 + billDatabase.length;
+      $("entryBillNo").value = `INV-${nextNum}`;
+      updateEntryTotal();
+    }
+
+    function switchPage(page) {
+      ["print", "entry", "admin"].forEach(p => {
+        $(`page-${p}`).classList.toggle("active", p === page);
+        $(`tab${p.charAt(0).toUpperCase() + p.slice(1)}`).classList.toggle("active", p === page);
+      });
+      if (page === "entry") setDefaultEntryFields();
+      if (page === "admin" && adminUnlocked) renderAdminOverview();
+    }
+
+    // ==================== GOOGLE APPS SCRIPT SYNC ====================
+    async function syncFromGoogleSheet(notify = false) {
+      if (!config.scriptUrl) {
+        if (notify) showToast("No Google Apps Script URL set. Running in Local Mode.");
+        renderAdminOverview();
         return;
       }
+      try {
+        const res = await fetch(`${config.scriptUrl}?action=list`);
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.bills)) {
+          billDatabase = data.bills;
+          localStorage.setItem("zb_local_bills", JSON.stringify(billDatabase));
+          renderAdminOverview();
+          if (notify) showToast(`Synced ${billDatabase.length} bills from Google Sheet!`);
+        }
+      } catch (err) {
+        if (notify) showToast("Sync failed. Check Web App URL & 'Anyone' access.");
+      }
+    }
 
-      const match = billDatabase.find(item => item.billNo.toUpperCase() === query);
-      dispenseReceipt(query, match || null);
+    // ==================== PAGE 1: BILL LOOKUP & PRINT ====================
+    $("billInput").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") lookupBill();
+    });
+
+    function quickTest(code) {
+      $("billInput").value = code;
+      lookupBill();
+    }
+
+    async function lookupBill() {
+      const query = $("billInput").value.trim().toUpperCase();
+      if (!query) { $("billInput").focus(); return; }
+
+      const btn = $("printBillBtn");
+      btn.disabled = true;
+      btn.textContent = "Searching...";
+
+      let matched = null;
+
+      // 1. If Google Apps Script URL is configured, query live sheet first
+      if (config.scriptUrl) {
+        try {
+          const res = await fetch(`${config.scriptUrl}?action=get&billNo=${encodeURIComponent(query)}`);
+          const data = await res.json();
+          if (data.status === "found" && data.bill) matched = data.bill;
+        } catch (err) {
+          showToast("Offline fallback: checking local cache...");
+        }
+      }
+
+      // 2. Fallback to Local / Demo Database
+      if (!matched) {
+        matched = billDatabase.find(b => String(b.billNo).toUpperCase() === query) || null;
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Print Bill 🖨️";
+      dispenseReceipt(query, matched);
     }
 
     function dispenseReceipt(searchedBillNo, record) {
-      const orgName = escapeHTML(document.getElementById("orgNameInput").value.trim() || "Hotel / School Billing");
-      const orgAddr = escapeHTML(document.getElementById("orgAddrInput").value.trim() || "Zero-Cost Automated Receipt");
+      const orgName = escapeHTML(config.orgName);
+      const orgAddr = escapeHTML(config.orgAddr);
+      const atmUnit = $("atmUnit");
+      const receiptPaper = $("receiptPaper");
+      const ledPill = $("ledPill");
+      const ledDot = $("ledDot");
+      const ledText = $("ledText");
 
       atmUnit.classList.remove("active");
       receiptPaper.classList.remove("dispensing");
 
       if (record) {
-        // ==================== MATCH FOUND: FULL BILL ====================
-        const isPaid = record.status === "PAID";
+        const isPaid = String(record.status || "PAID").toUpperCase() === "PAID";
         const badgeClass = isPaid ? "paid" : "pending";
-        const badgeText = isPaid ? "✅ PAID • VERIFIED BILL" : `⏳ ${escapeHTML(record.status)}`;
+        const badgeText = isPaid ? "✅ PAID • VERIFIED BILL" : "⏳ PAYMENT PENDING";
+        const grandVal = Number(record.grandTotal || record.subtotal || 0);
+        const gstAmt = Math.max(0, grandVal - (Number(record.subtotal) || grandVal));
+
+        // Dynamic UPI QR Code URL
+        let upiHtml = "";
+        if (config.upiId && grandVal > 0) {
+          const upiUri = `upi://pay?pa=${encodeURIComponent(config.upiId)}&pn=${encodeURIComponent(config.orgName)}&am=${grandVal.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Bill " + record.billNo)}`;
+          const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
+          upiHtml = `
+            <div class="upi-box">
+              <img src="${qrSrc}" alt="UPI Payment QR" />
+              <div class="upi-title">Scan & Pay ${formatINR(grandVal)} via UPI</div>
+              <div class="upi-id">${escapeHTML(config.upiId)}</div>
+            </div>
+          `;
+        }
+
+        // WhatsApp Share Link
+        const waMsg = [
+          `*${config.orgName}*`,
+          `🧾 *Bill No:* ${record.billNo}`,
+          `👤 *Name:* ${record.name}`,
+          `🏷️ *Category:* ${record.category}`,
+          `📋 *Details:* ${record.items}`,
+          `📅 *Date:* ${record.date}`,
+          `💰 *Total Amount:* ${formatINR(grandVal)} (${isPaid ? "PAID" : "PENDING"})`,
+          config.upiId ? `📲 *UPI ID:* ${config.upiId}` : "",
+          `Thank you!`
+        ].filter(Boolean).join("\n");
+
+        const cleanPhone = String(record.phone || "").replace(/\D/g, "");
+        const waUrl = cleanPhone
+          ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`
+          : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
 
         receiptPaper.innerHTML = `
           <div class="r-header">
@@ -938,24 +1139,26 @@
               <div class="r-row"><span class="r-key">Name</span><span class="r-val">${escapeHTML(record.name)}</span></div>
               <div class="r-row"><span class="r-key">Category / Room</span><span class="r-val">${escapeHTML(record.category)}</span></div>
               <div class="r-row"><span class="r-key">Particulars</span><span class="r-val">${escapeHTML(record.items)}</span></div>
-              <div class="r-row"><span class="r-key">Bill Date</span><span class="r-val">${escapeHTML(record.date)}</span></div>
+              <div class="r-row"><span class="r-key">Date</span><span class="r-val">${escapeHTML(record.date)}</span></div>
+              <div class="r-row"><span class="r-key">Subtotal / GST (${record.gstPct || 0}%)</span><span class="r-val">${formatINR(record.subtotal || grandVal)} + ${formatINR(gstAmt)}</span></div>
             </div>
 
             <div class="total-box">
-              <span class="total-label">Total Payable</span>
-              <span class="total-amt">${escapeHTML(record.amount)}</span>
+              <span class="total-label">Grand Total</span>
+              <span class="total-amt">${formatINR(grandVal)}</span>
             </div>
 
-            <div class="notice-box ok">
-              Matched automatically from Excel database. Thank you for choosing <b>${orgName}</b>!
-            </div>
+            ${upiHtml}
 
-            <button class="print-btn" onclick="window.print()">🖨️ Print / Save Customer Bill (PDF)</button>
+            <div class="btn-stack">
+              <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 Share Bill on WhatsApp</a>
+              <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print / Save PDF Bill</button>
+            </div>
           </div>
 
           <div class="barcode-box">
             <div class="barcode-bars"></div>
-            <div class="barcode-text">${escapeHTML(record.billNo)} • AUTOMATED EXCEL BILL</div>
+            <div class="barcode-text">${escapeHTML(record.billNo)} • VERIFIED RECEIPT</div>
           </div>
         `;
 
@@ -963,7 +1166,7 @@
         ledDot.classList.remove("ready");
         ledText.textContent = "PRINTING BILL...";
       } else {
-        // ==================== NO MATCH: PRINT BLANK BILL + DATA NOT FOUND ====================
+        // ==================== DATA NOT FOUND -> BLANK BILL ====================
         receiptPaper.innerHTML = `
           <div class="r-header">
             <div class="r-org">${orgName}</div>
@@ -977,19 +1180,21 @@
               <div class="r-row"><span class="r-key">Name</span><span class="r-val blank-line">_ _ _ _ _ _ _ _ _</span></div>
               <div class="r-row"><span class="r-key">Category / Room</span><span class="r-val blank-line">_ _ _ _ _ _ _ _ _</span></div>
               <div class="r-row"><span class="r-key">Particulars</span><span class="r-val blank-line">_ _ _ _ _ _ _ _ _</span></div>
-              <div class="r-row"><span class="r-key">Bill Date</span><span class="r-val blank-line">_ _ / _ _ / _ _ _ _</span></div>
+              <div class="r-row"><span class="r-key">Date</span><span class="r-val blank-line">_ _ / _ _ / _ _ _ _</span></div>
             </div>
 
             <div class="total-box blank-total">
-              <span class="total-label">Total Amount</span>
+              <span class="total-label">Grand Total</span>
               <span class="total-amt">₹ _ _ _ _ _</span>
             </div>
 
             <div class="notice-box not-found">
-              <b>DATA NOT FOUND:</b> Bill No. <b>"${escapeHTML(searchedBillNo)}"</b> does not match any record in the uploaded Excel sheet. A blank bill receipt has been dispensed for manual entry.
+              <b>DATA NOT FOUND:</b> Bill No. <b>"${escapeHTML(searchedBillNo)}"</b> did not match any record in the Google Sheet database. A blank bill has been dispensed for manual entry.
             </div>
 
-            <button class="print-btn" onclick="window.print()">🖨️ Print / Save Blank Bill (PDF)</button>
+            <div class="btn-stack">
+              <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print / Save Blank Bill (PDF)</button>
+            </div>
           </div>
 
           <div class="barcode-box">
@@ -1010,8 +1215,148 @@
       setTimeout(() => {
         ledDot.classList.add("ready");
         ledText.textContent = record ? "TAKE BILL" : "DATA NOT FOUND";
-      }, 2200);
+      }, 2100);
     }
+
+    // ==================== PAGE 2: BILLING ENTRY ====================
+    function updateEntryTotal() {
+      const sub = parseFloat($("entrySubtotal").value) || 0;
+      const gstPct = parseFloat($("entryGst").value) || 0;
+      const gstAmt = (sub * gstPct) / 100;
+      const grand = sub + gstAmt;
+      $("calcBreakup").textContent = `Base ${formatINR(sub)} + GST (${gstPct}%) ${formatINR(gstAmt)}`;
+      $("calcGrandTotal").textContent = formatINR(grand);
+    }
+
+    async function saveNewBill(e) {
+      e.preventDefault();
+      const sub = parseFloat($("entrySubtotal").value) || 0;
+      const gstPct = parseFloat($("entryGst").value) || 0;
+      const grandTotal = Math.round((sub + (sub * gstPct) / 100) * 100) / 100;
+
+      const newBill = {
+        billNo: $("entryBillNo").value.trim().toUpperCase(),
+        date: $("entryDate").value,
+        name: $("entryName").value.trim(),
+        phone: $("entryPhone").value.trim(),
+        category: $("entryCategory").value.trim(),
+        items: $("entryItems").value.trim(),
+        subtotal: sub,
+        gstPct: gstPct,
+        grandTotal: grandTotal,
+        status: $("entryStatus").value
+      };
+
+      const btn = $("saveEntryBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Saving Bill...";
+
+      // Save to Google Sheet if URL is connected
+      if (config.scriptUrl) {
+        try {
+          await fetch(config.scriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "add", bill: newBill })
+          });
+          showToast(`✅ Bill ${newBill.billNo} saved to Google Sheet!`);
+        } catch (err) {
+          showToast("⚠️ Saved locally (Check Apps Script URL for Cloud Sync).");
+        }
+      } else {
+        showToast(`✅ Bill ${newBill.billNo} saved locally!`);
+      }
+
+      // Update local cache
+      const idx = billDatabase.findIndex(b => b.billNo.toUpperCase() === newBill.billNo);
+      if (idx >= 0) billDatabase[idx] = newBill;
+      else billDatabase.unshift(newBill);
+      localStorage.setItem("zb_local_bills", JSON.stringify(billDatabase));
+
+      btn.disabled = false;
+      btn.textContent = "💾 Save to Google Sheet & Print Bill";
+      $("billEntryForm").reset();
+
+      // Switch to Print Page and immediately dispense the newly created bill!
+      switchPage("print");
+      $("billInput").value = newBill.billNo;
+      dispenseReceipt(newBill.billNo, newBill);
+    }
+
+    // ==================== PAGE 3: ADMIN PANEL (BILL2026) ====================
+    $("adminPassInput").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") unlockAdmin();
+    });
+
+    function unlockAdmin() {
+      const entered = $("adminPassInput").value.trim();
+      if (entered === ADMIN_PASSWORD) {
+        adminUnlocked = true;
+        $("adminLockCard").style.display = "none";
+        $("adminDashboard").style.display = "block";
+        $("adminPassInput").value = "";
+        renderAdminOverview();
+        syncFromGoogleSheet(false);
+        showToast("🔓 Admin Panel Unlocked!");
+      } else {
+        showToast("❌ Wrong Password! Try BILL2026");
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      $("adminDashboard").style.display = "none";
+      $("adminLockCard").style.display = "block";
+      showToast("🔒 Admin Panel Locked");
+    }
+
+    function saveAdminSettings() {
+      config.scriptUrl = $("cfgScriptUrl").value.trim();
+      config.orgName = $("cfgOrgName").value.trim() || "Hotel & School Billing";
+      config.orgType = $("cfgOrgType").value;
+      config.orgAddr = $("cfgOrgAddr").value.trim() || "Zero-Cost Automated Billing";
+      config.upiId = $("cfgUpiId").value.trim();
+      config.defaultGst = parseFloat($("cfgDefaultGst").value) || 0;
+
+      localStorage.setItem("zb_script_url", config.scriptUrl);
+      localStorage.setItem("zb_org_name", config.orgName);
+      localStorage.setItem("zb_org_type", config.orgType);
+      localStorage.setItem("zb_org_addr", config.orgAddr);
+      localStorage.setItem("zb_upi_id", config.upiId);
+      localStorage.setItem("zb_default_gst", String(config.defaultGst));
+
+      applyConfigUI();
+      showToast("✅ Settings Saved!");
+      if (config.scriptUrl) syncFromGoogleSheet(true);
+    }
+
+    function renderAdminOverview() {
+      const total = billDatabase.length;
+      const paid = billDatabase.filter(b => String(b.status).toUpperCase() === "PAID").length;
+      const rev = billDatabase.reduce((sum, b) => sum + (Number(b.grandTotal || b.subtotal) || 0), 0);
+
+      $("statTotalBills").textContent = total;
+      $("statPaidBills").textContent = paid;
+      $("statRevenue").textContent = formatINR(rev);
+
+      const tbody = $("adminBillsBody");
+      if (!total) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#64748b;">No bills yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = billDatabase.slice(0, 25).map(b => `
+        <tr>
+          <td><b style="font-family:'JetBrains Mono',monospace;color:var(--blue);cursor:pointer;" onclick="switchPage('print');quickTest('${escapeHTML(b.billNo)}')">${escapeHTML(b.billNo)}</b></td>
+          <td>${escapeHTML(b.name)}</td>
+          <td><b>${formatINR(b.grandTotal || b.subtotal)}</b></td>
+          <td>${String(b.status).toUpperCase() === "PAID" ? "✅ PAID" : "⏳ PENDING"}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Boot App
+    applyConfigUI();
+    if (config.scriptUrl) syncFromGoogleSheet(false);
   </script>
 </body>
 </html>
