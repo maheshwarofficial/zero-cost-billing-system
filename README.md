@@ -1,6 +1,6 @@
 <!-- ==================== CUSTOM PURE VECTOR SVG HERO BANNER ==================== -->
 <div align="center">
-  <img src="./assets/hero-banner.svg" width="100%" alt="Zero-Cost Automated Billing System Banner" />
+  <img src="hero-banner.svg" width="100%" alt="Zero-Cost Automated Billing System Banner" />
 </div>
 
 <br/>
